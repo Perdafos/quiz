@@ -20,7 +20,7 @@ export async function loginUser(credentials) {
       'Content-Type': 'application/json',
       'X-CSRF-Token': token
     },
-    credentials: 'include', // Include cookies
+    credentials: 'include',
     body: JSON.stringify(credentials)
   }).then(data => data.json());
 }

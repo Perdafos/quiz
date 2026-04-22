@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import './Login.css';
+
 
 async function loginUser(credentials) {
   return fetch('http://localhost:8080/login', {
@@ -38,32 +38,40 @@ export default function Login({ setToken }) {
   };
 
   return(
-    <div className="login-wrapper">
-      <h1>Please Log In</h1>
-      {error && <div className="error-message">{error}</div>}
-      <form onSubmit={handleSubmit}>
-        <label>
-          <p>Username</p>
-          <input 
-            type="text" 
-            onChange={e => setUserName(e.target.value)}
-            disabled={loading}
-          />
-        </label>
-        <label>
-          <p>Password</p>
-          <input 
-            type="password" 
-            onChange={e => setPassword(e.target.value)}
-            disabled={loading}
-          />
-        </label>
-        <div>
-          <button type="submit" disabled={loading}>
-            {loading ? 'Logging in...' : 'Submit'}
-          </button>
-        </div>
-      </form>
+    <div className="w-full min-h-screen bg-white text-black flex items-center justify-center font-sans">
+      <div className="w-full max-w-sm border-2 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+        <h1 className="text-3xl font-bold mb-8 uppercase tracking-wide">Log In</h1>
+        {error && <div className="text-white bg-black px-4 py-2 text-sm mb-6">{error}</div>}
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+          <label className="flex flex-col gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-gray-500">Username</span>
+            <input 
+              type="text" 
+              onChange={e => setUserName(e.target.value)}
+              disabled={loading}
+              className="border-b-2 border-gray-300 focus:border-black outline-none px-0 py-2 transition-colors w-full bg-transparent font-medium"
+            />
+          </label>
+          <label className="flex flex-col gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-gray-500">Password</span>
+            <input 
+              type="password" 
+              onChange={e => setPassword(e.target.value)}
+              disabled={loading}
+              className="border-b-2 border-gray-300 focus:border-black outline-none px-0 py-2 transition-colors w-full bg-transparent font-medium"
+            />
+          </label>
+          <div className="pt-4">
+            <button 
+              type="submit" 
+              disabled={loading}
+              className="w-full bg-black text-white hover:bg-gray-800 disabled:bg-gray-400 py-3 text-sm font-bold uppercase tracking-widest transition-colors"
+            >
+              {loading ? 'Logging in...' : 'Sign In'}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

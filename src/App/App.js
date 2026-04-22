@@ -1,9 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './App.css';
-import Dashboard from '../components/Dashboard/Dashboard';
 import Login from '../components/Login/Login';
-import Preferences from '../components/Preferences/Preferences';
 import useToken from './useToken';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
