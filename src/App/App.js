@@ -1,8 +1,17 @@
-import "./App.css";
-import axios from "axios";
-import { useEffect, useState } from "react";
+import React from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import './App.css';
+import Dashboard from '../components/Dashboard/Dashboard';
+import Login from '../components/Login/Login';
+import Preferences from '../components/Preferences/Preferences';
+import useToken from './useToken';
+import axios from 'axios';
+import { useState, useEffect } from 'react';
 
 function App() {
+
+  const { token, setToken } = useToken();
+
   const TOTAL_SOAL = 10;
   const [triviaQuestion, setTriviaQuestion] = useState([]);
   const [correctAnswer, setCorrectAnswer] = useState("");
@@ -126,19 +135,55 @@ function App() {
       .replace(/(&amp\;)/g, '"');
   }
 
+  if(!token) {
+    return <Login setToken={setToken} />
+  }
+
   if (quizFinished) {
     localStorage.removeItem("quiz_state");
     localStorage.removeItem("quiz_seconds");
+
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center p-4">
-        <div className="w-full max-w-md bg-white border border-gray-200 shadow-lg p-8 flex flex-col items-center">
-          <h1 className="text-3xl font-bold text-black mb-6 text-center tracking-tight">Hasil Quiz</h1>
-          <div className="w-full flex flex-col gap-4 items-center">
-            <div className="text-lg font-semibold text-gray-800">Jumlah Benar: <span className="font-bold text-green-600">{correctCount}</span></div>
-            <div className="text-lg font-semibold text-gray-800">Jumlah Salah: <span className="font-bold text-red-600">{wrongCount}</span></div>
-            <div className="text-lg font-semibold text-gray-800">Jumlah Jawab: <span className="font-bold text-blue-600">{answeredCount}</span></div>
-            <div className="text-lg font-semibold text-gray-800">Points: <span className="font-bold text-black">{Points}</span></div>
+      <div className="min-h-screen bg-transparent flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-white border border-gray-200 shadow-lg rounded-xl p-8 flex flex-col items-center">
+          <h1 className="text-3xl font-bold text-black mb-6 text-center tracking-tight">Kuis Selesai!</h1>
+          
+          <div className="w-full flex flex-col gap-4 text-lg">
+            <div className="flex justify-between border-b pb-2">
+              <span className="font-semibold text-gray-600">Total Soal:</span>
+              <span className="font-bold text-black">{TOTAL_SOAL}</span>
+            </div>
+            <div className="flex justify-between border-b pb-2">
+              <span className="font-semibold text-gray-600">Terjawab:</span>
+              <span className="font-bold text-black">{answeredCount}</span>
+            </div>
+            <div className="flex justify-between border-b pb-2">
+              <span className="font-semibold text-green-600">Benar:</span>
+              <span className="font-bold text-green-600">{correctCount}</span>
+            </div>
+            <div className="flex justify-between border-b pb-2">
+              <span className="font-semibold text-red-600">Salah:</span>
+              <span className="font-bold text-red-600">{wrongCount}</span>
+            </div>
+            <div className="flex justify-between pt-2 mt-2">
+              <span className="font-bold text-black text-xl">Total Points:</span>
+              <span className="font-bold text-black text-2xl">{Points}</span>
+            </div>
           </div>
+
+          <button
+            onClick={() => {
+              setQuizFinished(false);
+              setPoints(0);
+              setCorrectCount(0);
+              setWrongCount(0);
+              setAnsweredCount(0);
+              getTriviaData();
+            }}
+            className="mt-8 w-full py-3 px-4 bg-black hover:bg-gray-800 text-white font-semibold rounded-lg shadow-md transition-all duration-200"
+          >
+            Mulai Ulang Kuis
+          </button>
         </div>
       </div>
     );
